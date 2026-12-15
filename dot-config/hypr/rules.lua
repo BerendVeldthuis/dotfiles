@@ -54,7 +54,7 @@ hl.window_rule({
 hl.window_rule({
   name = "Distord",
   match = {
-    class = "discord"
+    class = "com.discordapp.Discord"
   },
   workspace = "7 silent",
   scrolling_width = 0.75,
@@ -142,7 +142,7 @@ hl.window_rule({
 hl.layer_rule({
   name = "waybar",
   match = { namespace = "waybar" },
-  blur = false,
+  blur = true,
   xray = true,
 })
 hl.layer_rule({
