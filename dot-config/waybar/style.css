@@ -1,24 +1,53 @@
-/*-----------*/
-/*- COLOURS -*/
-/*-----------*/
-@define-color background #282828;               /* bg */
-@define-color foreground #ebdbb2;               /* fg */
+/**********************/
+/*** GRUVBOX COLORS ***/
+/**********************/
+@define-color   dark0_hard      #1d2021;
+@define-color   dark0           #282828;
+@define-color   dark0_soft      #32302f;
+@define-color   dark1           #3c3836;
+@define-color   dark2           #504945;
+@define-color   dark3           #665c54;
+@define-color   dark4           #7c6f64;
+@define-color   dark4_256       #7c6f64;
 
-@define-color submap-move #d79921;              /* yellow */
-@define-color submap-resize #b16286;            /* purple */
-@define-color caps #d65d0e;                     /* orange */
-@define-color windowcount #32302f;              /* bg0_s */
+@define-color   gray_245        #928374;
+@define-color   gray_244        #928374;
 
-@define-color workspace-active #98971a;         /* green */
-@define-color workspace-empty #a89984;          /* gray */
-@define-color workspace-urgent #cc241d;         /* red */
+@define-color   light0_hard     #f9f5d7;
+@define-color   light0          #fbf1c7;
+@define-color   light0_soft     #f2e5bc;
+@define-color   light1          #ebdbb2;
+@define-color   light2          #d5c4a1;
+@define-color   light3          #bdae93;
+@define-color   light4          #a89984;
+@define-color   light4_256      #a89984;
 
-@define-color audio #458588;                    /* blue */
-@define-color rf #b16286;                       /* purple */
-@define-color battery #98971a;                    /* green */
-@define-color power #b8bb26;                    /* green */
-@define-color backlight #d79921;                /* yellow */
-@define-color clock #a89984;                    /* gray */
+@define-color   bright_red      #fb4934;
+@define-color   bright_green    #b8bb26;
+@define-color   bright_yellow   #fabd2f;
+@define-color   bright_blue     #83a598;
+@define-color   bright_purple   #d3869b;
+@define-color   bright_aqua     #8ec07c;
+@define-color   bright_orange   #fe8019;
+
+@define-color   neutral_red     #cc241d;
+@define-color   neutral_green   #98971a;
+@define-color   neutral_yellow  #d79921;
+@define-color   neutral_blue    #458588;
+@define-color   neutral_purple  #b16286;
+@define-color   neutral_aqua    #689d6a;
+@define-color   neutral_orange  #d65d0e;
+
+@define-color   faded_red       #9d0006;
+@define-color   faded_green     #79740e;
+@define-color   faded_yellow    #b57614;
+@define-color   faded_blue      #076678;
+@define-color   faded_purple    #8f3f71;
+@define-color   faded_aqua      #427b58;
+@define-color   faded_orange    #af3a03;
+
+@define-color background @dark0;
+@define-color foreground @light1;
 
 /*----------*/
 /*- COMMON -*/
@@ -34,10 +63,11 @@ window#waybar {
 }
 
 .module {
-  margin: 0px;
+  margin: 0 2px;
   padding: 0 4px;
   background: @background;
   color: @foreground;
+  border: 2px solid @foreground;
 }
 
 .modules-left > widget:first-child > #workspaces {
@@ -47,6 +77,10 @@ window#waybar {
 .modules-right > widget:last-child > #workspaces {
   margin-right: 0;
 }
+tooltip {
+  border: 2px solid @gray_245;
+}
+
 button {
   color: inherit;
   border: none;
@@ -55,95 +89,10 @@ button {
 
 button:hover {
   background: inherit;
-  /*color: @color-blue; */
+  color: @faded_blue;
   box-shadow: none;
-}
-
-tooltip {
-  background: alpha(@background, 1.0);
-  border: 2px solid @background;
-}
-
-#window {
-    background: none;
-    text-shadow: 1px 1px @background;
 }
 
 /*-----------*/
 /*- MODULES -*/
 /*-----------*/
-#custom-caps{background: @caps;}
-#submap.move{background: @submap-move}
-#submap.resize{background: @submap-resize}
-#windowcount{background: @windowcount}
-#custom-right-inverse.windowcount {
-    color: @background;
-    background: @windowcount;
-}
-
-#workspaces button.active {
-    background: @workspace-active;
-}
-#workspaces button.empty {
-    background: @workspace-empty;
-}
-#workspaces button.urgent {
-    background: @workspace-urgent;
-}
-
-/* left-right split */
-
-#tray {background: none}
-#custom-left.tray {
-    color: @audio;
-}
-
-#pulseaudio {background: @audio}
-#mpris {background: @audio}
-#custom-left-inverse.audio {
-    color: @audio;      /*Previous color*/
-    background: @rf;    /*Next color*/
-}
-
-#bluetooth{background: @rf}
-#network{background: @rf}
-#custom-left-inverse.rf {
-    color: @rf;
-    background: @battery;
-}
-
-#battery{background: @battery}
-#custom-left-inverse.battery {
-    color: @battery;
-    background: @power;
-}
-
-#battery.warning{background: #cc241d;}
-#power-profiles-daemon{background: @power}
-#custom-left-inverse.power{
-    color: @power;
-    background: @backlight;
-}
-
-#backlight{background: @backlight}
-#custom-left-inverse.backlight{
-    color: @backlight;
-    background: @clock;
-}
-
-#clock{background: @clock}
-
-/*------------*/
-/*- DIVIDERS -*/
-/*------------*/
-#custom-left,
-#custom-right,
-#custom-left-inverse,
-#custom-right-inverse {
-	font-size: 20px;
-    background: none;
-    margin: 0px;
-    padding: 0px;
-    color: @background;
-}
-
