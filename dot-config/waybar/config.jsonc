@@ -11,6 +11,7 @@
     "modules-left": [
         "custom/caps",
         "hyprland/submap",
+        "privacy",
         //"hyprland/windowcount",
         "ext/workspaces",
         "hyprland/window"
@@ -24,6 +25,8 @@
         "group/wireless",
         //"bluetooth",
         //"network",
+        "group/perf",
+        //"load",
         "group/power",
         //"battery",
         //"power-profiles-daemon",
@@ -45,6 +48,14 @@
         "modules": [
             "bluetooth",
             "network"
+        ]
+    },
+    "group/perf": {
+        "orientation": "inherit",
+        "drawer": {},
+        "modules": [
+            "load",
+            "memory"
         ]
     },
     "group/power": {

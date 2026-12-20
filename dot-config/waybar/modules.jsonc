@@ -15,6 +15,7 @@
             "audio": "󰤽" 
         }
     },
+    "privacy": {},
 
     // RIGHT MODULES //
     "tray":{
@@ -32,6 +33,11 @@
     "mpris": {
         "interval": 1,
         "format": "{player_icon} {status_icon}",
+        "tooltip-format": "{player}  {dynamic}",
+        "dynamic-separator": "  ",
+        "enable-tooltip-len-limits": true,
+        "ellipsis": "󰇘",
+        "max-length": 45,
         "player-icons": {
             "default": "󰧔",
             "vlc": "󰕼",
@@ -41,8 +47,7 @@
             "playing": "󰐊",
             "paused": "󰏤",
             "stopped": "󰓛"
-        },
-        "tooltip-format": "{player} — {dynamic}"
+        }
     },
     "bluetooth": {
         "format": "󰂯",
@@ -62,12 +67,22 @@
         "format-ethernet": "󰈀",
         "format-wifi": "{icon}",
         "format-disconnected": "󰅛",
-        "format-disabled": "󰲛",
+        "format-disabled": "󰀝",
         "format-icons": ["󰤯","󰤟","󰤢","󰤥","󰤨"],
         "on-click": "nm-connection-editor",
         "tooltip-format": "{ifname} via {gwaddr}",
         "tooltip-format-ethernet": "{ipaddr}{bandwidthTotalBytes}",
-        "tooltip-format-wifi": "{essid} — {signalStrength}󰏰{ipaddr}{bandwidthTotalBytes}"
+        "tooltip-format-wifi": "{essid} — {signalStrength}󰏰{ipaddr}{bandwidthTotalBytes}",
+        "tooltip-format-disabled": "Air plane mode"
+    },
+    "load": {
+        "format": "󰻠{load1}",
+        "tooltip-format": "{load1}{load5}{load15}"
+    },
+    "memory": {
+        "format": "{percentage}󰏰",
+        "tooltip-format": "{used:0.1f}GB{total:0.0f}GB",
+        "unit": "GB"
     },
     "battery": {
         "format": "󰂁{capacity}󰏰", 
