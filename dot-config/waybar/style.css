@@ -53,46 +53,111 @@
 /*- COMMON -*/
 /*----------*/
 * {
-  font-family: "AdwaitaMonoNerdFontPropo", monospace;
-  font-size: 14px;
-  min-height: 0;
+    font-family: "AdwaitaMonoNerdFontPropo", monospace;
+    font-size: 14px;
+    min-height: 0;
 }
 
 window#waybar {
-  background: none;
+    background: none;
 }
 
 .module {
-  margin: 0 2px;
-  padding: 0 4px;
-  background: @background;
-  color: @foreground;
-  border: 2px solid @foreground;
+    margin: 0 2px;
+    padding: 0 4px;
+    background: inherit;
+    color: @foreground;
+    border-radius: 8px;
 }
 
+/*
 .modules-left > widget:first-child > #workspaces {
-  margin-left: 0;
+    margin-left: 0;
 }
 
 .modules-right > widget:last-child > #workspaces {
-  margin-right: 0;
+    margin-right: 0;
 }
+*/
+
 tooltip {
-  border: 2px solid @gray_245;
+    color: @foreground;
+    background: @background;
+    border: 2px solid @gray_245;
+    border-radius: 8px;
 }
 
 button {
-  color: inherit;
-  border: none;
-  border-radius: 0;
+    color: inherit;
+    border: none;
+    border-radius: 0;
 }
 
 button:hover {
-  background: inherit;
-  color: @faded_blue;
-  box-shadow: none;
+    background: inherit;
+    color: @faded_blue;
+    box-shadow: none;
 }
 
 /*-----------*/
 /*- MODULES -*/
 /*-----------*/
+#custom-caps{background: @bright_orange;}
+
+#submap.move{background: @bright_yellow;}
+#submap.resize{background: @bright_purple;}
+
+#workspaces { 
+    margin: 0px;
+    background: @background;
+}
+#workspaces button {color: @foreground;}
+#workspaces button.active{color: @neutral_green;}
+#workspaces button.empty {color: @gray_244;}
+
+#window { 
+    background: none;
+    border: none;
+    margin: 0px;
+    text-shadow: 1px 1px @background;
+}
+
+#tray {
+    background: none;
+    border: none;
+    margin: 0px;
+}
+
+#pulseaudio { border: none; }
+#wireplumber { border: none; }
+#mpris { border: none; }
+#audio {
+    background: @neutral_blue;
+    border-radius: 8px;
+    margin: 0 2px;
+}
+
+#bluetooth { border: none; }
+#network { border: none; }
+#wireless {
+    background: @neutral_aqua;
+    border-radius: 8px;
+    margin: 0 2px;
+}
+
+#battery { border: none; }
+#battery.warning { background: @bright_red; }
+#power-profiles-daemon { border: none; }
+#power {
+    background: @neutral_purple;
+    border-radius: 8px;
+    margin: 0 2px;
+}
+
+#backlight {
+    background: @neutral_yellow;
+}
+
+#clock {
+    background: @gray_244;
+}

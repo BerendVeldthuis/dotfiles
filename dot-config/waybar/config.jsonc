@@ -11,7 +11,7 @@
     "modules-left": [
         "custom/caps",
         "hyprland/submap",
-        "hyprland/windowcount",
+        //"hyprland/windowcount",
         "hyprland/workspaces",
         "hyprland/window"
     ],

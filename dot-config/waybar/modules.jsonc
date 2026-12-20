@@ -97,10 +97,10 @@
         "tooltip": false
     },
     "clock": {
-        "format": "{:%H:%M}",
+        "format": "{:%H:%M:%S}",
         "tooltip-format": "{:%Y-%m-%d %H:%M:%S}",
-        "on-click": "date '+%Y-%m-%d' | wl-copy",
-        "on-click-right": "date '+%Y-%m-%d %H:%M:%S' | wl-copy",
+        "on-click": "date '+%Y-%m-%d' | tr -d '\n' | wl-copy",
+        "on-click-right": "date '+%Y-%m-%d %H:%M:%S' | tr -d '\n' | wl-copy",
         "interval": 1
     }
 }
