@@ -7,16 +7,19 @@ Plug('ellisonleao/gruvbox.nvim')
 Plug('windwp/nvim-autopairs')
 Plug('preservim/nerdtree')
 Plug('lervag/vimtex')
+Plug('dense-analysis/ale')
 
 vim.call('plug#end')
 
 vim.pack.add{
-    { src = 'https://github.com/neovim/nvim-lspconfig' }
+    { src = 'https://github.com/neovim/nvim-lspconfig' },
+    {src = 'https://github.com/andrewferrier/wrapping.nvim'},
 }
 
 require("nvim-autopairs").setup {}
+require("wrapping").setup()
 
-vim.o.wrap = false
+vim.o.textwidth = 80
 vim.o.number = true
 vim.o.colorcolumn = "80"
 
