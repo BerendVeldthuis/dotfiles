@@ -139,6 +139,7 @@ button:hover {
 
 #bluetooth { border: none; }
 #network { border: none; }
+#network.disabled { color: @bright_orange; }
 #wireless {
     background: @neutral_aqua;
     border-radius: 8px;
@@ -152,6 +153,11 @@ button:hover {
     background: @neutral_purple;
     border-radius: 8px;
     margin: 0 2px;
+}
+
+#perf{
+    background: @neutral_green;
+    border-radius: 8px;
 }
 
 #backlight {
