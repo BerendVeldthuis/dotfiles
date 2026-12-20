@@ -12,7 +12,7 @@
         "custom/caps",
         "hyprland/submap",
         //"hyprland/windowcount",
-        "hyprland/workspaces",
+        "ext/workspaces",
         "hyprland/window"
     ],
     "modules-center": [],
