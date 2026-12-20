@@ -9,10 +9,41 @@
 -- Create your files separately and then require them like this:
 -- require("myColors")
 
+
+----------------
+---- EVENTS ----
+----------------
+-- When a monitor is added and it is an ultrawide turn off
+-- scrolling.fullscreen_on_one_column turn it on when we only have one monitor.
+-- If a monitor is connected check if it is 
+hl.on("monitor.added", function(m)
+    if m.width/m.height > 2 then
+        hl.config({["scrolling.fullscreen_on_one_column"] = false})
+        hl.config({["scrolling.column_width"] = 0.667})
+    else
+        hl.config({["scrolling.fullscreen_on_one_column"] = true})
+        hl.config({["scrolling.column_width"] = 0.5})
+    end
+end)
+hl.on("monitor.removed", function(m)
+    -- I don't want the columns to full-screen when using multiple screens.
+    if #hl.get_monitors() == 1 then
+        m = hl.get_monitors()[1]
+        if m.width/m.height > 2 then
+            hl.config({["scrolling.fullscreen_on_one_column"] = false})
+            hl.config({["scrolling.column_width"] = 0.667})
+        else
+            hl.config({["scrolling.fullscreen_on_one_column"] = true})
+            hl.config({["scrolling.column_width"] = 0.5})
+        end
+    end
+end)
+
+
+
 ------------------
 ---- MONITORS ----
 ------------------
-
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 hl.monitor({
   output = "eDP-1",
@@ -24,6 +55,11 @@ hl.monitor({
 hl.monitor({
   output = "DP-1",
   position = "auto-up",
+  scale = "1",
+})
+hl.monitor({
+  output = "HDMI-A-1",
+  position = "auto-left",
   scale = "1",
 })
 -------------------
@@ -39,10 +75,9 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("wl-paste --type image --watch cliphist store")
   hl.exec_cmd("XDG_MENU_PREFIX=arch- kbuildsycoca6")
   --hl.exec_cmd("mount /media/qbyte/smb/")
-  hl.exec_cmd("com.github.wwmm.easyeffects", { workspace = 8})
-  hl.exec_cmd("keepassxc", { workspace = 7 })
+  hl.exec_cmd("com.github.wwmm.easyeffects", { workspace = "8 silent"})
+  hl.exec_cmd("keepassxc", { workspace = "7 silent" })
   hl.exec_cmd("zen-browser", { workspace = "1" })
-  hl.exec_cmd("sleep 2 && hyprctl dispatch 'hl.dsp.focus({workspace = 1, on_current_monitor = true})'")
 end)
 
 -------------------------------
@@ -85,9 +120,14 @@ hl.config({
         window_gap = 10,
         monitor_gap = 10,
     },
-  },
+},
+group = {
+    groupbar = {
+        font_size = 10,
+    },
+},
 
-  decoration = {
+decoration = {
     rounding       = 0,
 
     -- Change transparency of focused and unfocused windows
@@ -172,9 +212,17 @@ hl.config({
 })
 
 -- See https://wiki.hypr.land/Configuring/Layouts/Scrolling-Layout/ for more
+-- I don't want the columns to full-screen when using multiple screens.
+if #hl.get_monitors() == 1 then
+    hl.config({["scrolling.fullscreen_on_one_column"] = true})
+    hl.config({["scrolling.column_width"] = 0.5})
+else
+    hl.config({["scrolling.fullscreen_on_one_column"] = false})
+    hl.config({["scrolling.column_width"] = 0.667})
+end
 hl.config({
   scrolling = {
-    fullscreen_on_one_column = false,
+    --column_width = 0.667,
     focus_fit_method = 1,
   },
 })
@@ -217,6 +265,11 @@ hl.config({
       natural_scroll = false,
     },
   },
+})
+
+hl.device({
+    name = "elan07ff:00-04f3:3244-touchpad",
+    accel_profile = "adaptive",
 })
 
 ---------------------
@@ -283,6 +336,26 @@ hl.window_rule({
 })
 
 hl.window_rule({
+    name = "Keepass credentials",
+    match = {
+        title = "KeePassXC - Passkey credentials",
+    },
+    float = true,
+    center = true,
+    pin = true
+})
+
+hl.window_rule({
+    name = "KeePassXC unlocker",
+    match = {
+        title = "Unlock Database - KeePassXC",
+    },
+    float = true,
+    center = true,
+    pin = true
+})
+
+hl.window_rule({
   name = "alacratty col size",
   match = {
     class = "Alacritty",
@@ -302,6 +375,13 @@ hl.window_rule({
     title = "RCalc",
   },
   scrolling_width = 0.333,
+})
+hl.window_rule({
+  name = "Dolphin default col width",
+  match = {
+    class = "org.kde.dolphin",
+  },
+  scrolling_width = 0.5,
 })
 --- Special workspace ---
 hl.workspace_rule({

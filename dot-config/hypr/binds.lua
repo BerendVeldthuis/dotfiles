@@ -1,6 +1,7 @@
 ---------------------
 --- Hypr Keybinds ---
 ---------------------
+local hl = hl
 
 --- Functions ---
 -- Helper to have per layout keybinds
@@ -33,20 +34,20 @@ local function smart_focus(dir_name)
         else
             -- If the focus is at the edge of an group and focus is shifted out
             -- the edge, move the window focus.
-            if window.group.current_index == window.group.size and dir_name == "right" then
+            if window.group.current_index == window.group.size and dir_name == "down" then
                 hl.dispatch(hl.dsp.focus({direction = dir_name}))
                 return
             end
 
-            if window.group.current_index == 1 and dir_name == "left" then
+            if window.group.current_index == 1 and dir_name == "up" then
                 hl.dispatch(hl.dsp.focus({direction = dir_name}))
                 return
             end
 
             -- otherwise switch the tabs in the group.
-            if dir_name == "left" then
+            if dir_name == "up" then
                 hl.dispatch(hl.dsp.group.prev())
-            elseif dir_name == "right" then
+            elseif dir_name == "down" then
                 hl.dispatch(hl.dsp.group.next())
             end
         end
@@ -57,15 +58,16 @@ end
 --- Keys ---
 ------------
 --- Navigation and Window management ---
-hl.bind("SUPER + H", smart_focus("left"))
-hl.bind("SHIFT + SUPER + H", hl.dsp.focus({direction = "left"})) --override smart_focus()
-hl.bind("SUPER + J", hl.dsp.focus({ direction = "down"  }))
-hl.bind("SUPER + K", hl.dsp.focus({ direction = "up"    }))
-hl.bind("SUPER + L", smart_focus("right"))
-hl.bind("SHIFT + SUPER + L", hl.dsp.focus({direction = "right"}))
+hl.bind("SUPER + H", hl.dsp.focus({direction = "left"}))
+hl.bind("SUPER + J", smart_focus("down"))
+hl.bind("SUPER + K", smart_focus("up"))
+hl.bind("SUPER + L", hl.dsp.focus({direction = "right"}))
 
-hl.bind("SUPER + M", hl.dsp.group.next())
-hl.bind("SUPER + N", hl.dsp.group.prev())
+hl.bind("SUPER + Q", hl.dsp.layout("center"))
+
+hl.bind("SUPER + G", hl.dsp.group.toggle())
+hl.bind("SUPER + U", hl.dsp.group.lock({all = false}))
+hl.bind("SUPER + I", hl.dsp.group.move_window())
 
 hl.bind("escape", hl.dsp.submap("reset"), {submap_universal = true, non_consuming = true})
 
@@ -108,12 +110,11 @@ hl.define_submap("resize", function()
   hl.bind("SUPER + 3", hl.dsp.layout("colresize all 0.333"))
 end)
 
-hl.bind("SUPER + G", hl.dsp.group.toggle())
-hl.bind("SUPER + Q", hl.dsp.layout("center"))
 
 --- General binds ---
 hl.bind("SUPER + T", hl.dsp.exec_cmd("alacritty"))
 hl.bind("SUPER + W", hl.dsp.window.close())
+hl.bind("ALT + F4", hl.dsp.window.kill())
 hl.bind("SUPER + R", hl.dsp.exec_cmd("rofi -show combi"))
 hl.bind("SUPER + E", hl.dsp.exec_cmd("dolphin"))
 hl.bind("SUPER + F", hl.dsp.window.float())
