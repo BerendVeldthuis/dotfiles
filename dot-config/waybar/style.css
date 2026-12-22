@@ -46,16 +46,18 @@
 @define-color   faded_aqua      #427b58;
 @define-color   faded_orange    #af3a03;
 
-@define-color background @dark0;
-@define-color foreground @light1;
+/*******************/
+/* color shortcuts */
+/*******************/
+@define-color   background      @dark0;
+@define-color   foreground      @light1;
 
-/*----------*/
-/*- COMMON -*/
-/*----------*/
+/**********/
+/* COMMON */
+/**********/
 * {
     font-family: "AdwaitaMonoNerdFontPropo", monospace;
     font-size: 14px;
-    min-height: 0;
 }
 
 window#waybar {
@@ -63,14 +65,12 @@ window#waybar {
 }
 
 .module {
-    margin: 0 2px;
+    margin: 0px;
     padding: 0 4px;
-    background: inherit;
+    background: @background;
     color: @foreground;
-    border-radius: 8px;
 }
 
-/*
 .modules-left > widget:first-child > #workspaces {
     margin-left: 0;
 }
@@ -78,13 +78,11 @@ window#waybar {
 .modules-right > widget:last-child > #workspaces {
     margin-right: 0;
 }
-*/
 
 tooltip {
     color: @foreground;
     background: @background;
     border: 2px solid @gray_245;
-    border-radius: 8px;
 }
 
 button {
@@ -99,71 +97,80 @@ button:hover {
     box-shadow: none;
 }
 
-/*-----------*/
-/*- MODULES -*/
-/*-----------*/
-#custom-caps{background: @bright_orange;}
-
-#submap.move{background: @bright_yellow;}
-#submap.resize{background: @bright_purple;}
-
-#workspaces { 
-    margin: 0px;
-    background: @background;
+/***********/
+/* MODULES */
+/***********/
+.icon {
+    font-size: 16px;
+    min-width: 20px; /* Keep the aspect ratio square */
+    min-height: 20px;
+    margin-left: 4px;
 }
-#workspaces button {color: @foreground;}
-#workspaces button.active{color: @neutral_green;}
+
+.set-end {
+    margin-right: 4px;
+}
+
+/*** Left side ***/
+#custom-caps {
+    margin-right: 4px;
+    font-size: 16px;
+    min-width: 20px; /* Keep the aspect ratio square */
+    min-height: 20px;
+    background: @bright_orange;
+}
+
+#submap {margin-right: 4px;}
+#submap.move {background: @bright_yellow;}
+#submap.resize {background: @bright_purple;}
+
+#workspaces button {
+    color: @foreground;
+    min-width: 20px;
+    min-height: 20px;
+}
+#workspaces button.active {color: @neutral_green;}
 #workspaces button.empty {color: @gray_244;}
 
-#window { 
+#window {
     background: none;
-    border: none;
-    margin: 0px;
     text-shadow: 1px 1px @background;
 }
 
+/*** Right side ***/
 #tray {
-    background: none;
-    border: none;
-    margin: 0px;
-}
-
-#pulseaudio { border: none; }
-#wireplumber { border: none; }
-#mpris { border: none; }
-#audio {
-    background: @neutral_blue;
-    border-radius: 8px;
-    margin: 0 2px;
-}
-
-#bluetooth { border: none; }
-#network { border: none; }
-#network.disabled { color: @bright_orange; }
-#wireless {
-    background: @neutral_aqua;
-    border-radius: 8px;
-    margin: 0 2px;
-}
-
-#battery { border: none; }
-#battery.warning { background: @bright_red; }
-#power-profiles-daemon { border: none; }
-#power {
-    background: @neutral_purple;
-    border-radius: 8px;
-    margin: 0 2px;
-}
-
-#perf{
-    background: @neutral_green;
-    border-radius: 8px;
-}
-
-#backlight {
-    background: @neutral_yellow;
-}
-
-#clock {
     background: @gray_244;
 }
+
+#pulseaudio.icon {background: @neutral_blue;}
+
+#bluetooth.icon {
+    background: @neutral_aqua;
+    margin-right: 0px;
+}
+#network.icon {
+    background: @faded_aqua;
+    margin-left: 0px;
+}
+
+#load.icon {background: @neutral_purple;}
+#custom-gpu.icon {background: @faded_purple;}
+
+#battery.icon {background: @neutral_green;}
+#battery.warning {background: @bright_red;}
+/*#battery.icon.warning {
+    background: @neutral_green;
+    color: @bright_orange;
+}*/
+#power-profiles-daemon.icon {
+    background: @faded_green;
+    margin-left: 0px;
+}
+
+#backlight.icon {background: @neutral_yellow;}
+
+#clock {
+    background: @gray_245;
+    margin-left: 4px;
+}
+

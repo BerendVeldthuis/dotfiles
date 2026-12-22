@@ -12,24 +12,24 @@
         "custom/caps",
         "hyprland/submap",
         "privacy",
-        //"hyprland/windowcount",
         "ext/workspaces",
         "hyprland/window"
     ],
     "modules-center": [],
     "modules-right": [
         "tray",
-        "group/audio",
-        //"pulseaudio",
-        //"mpris",
-        "group/wireless",
-        //"bluetooth",
-        //"network",
-        "group/perf",
-        //"load",
-        "group/power",
-        //"battery",
-        //"power-profiles-daemon",
+        "pulseaudio#icon",
+        "pulseaudio",
+        "mpris",
+        "bluetooth#icon",
+        "network#icon",
+        "load#icon",
+        "load",
+        "memory",
+        "battery#icon",
+        "battery",
+        "power-profiles-daemon#icon",
+        "backlight#icon",
         "backlight",
         "clock"
     ],
@@ -50,7 +50,7 @@
             "network"
         ]
     },
-    "group/perf": {
+    "group/perf#icon": {
         "orientation": "inherit",
         "drawer": {},
         "modules": [
