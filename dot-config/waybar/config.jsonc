@@ -6,94 +6,25 @@
     "spacing": 0,
     "fixed-center": true,
     "include": [
-        "~/.config/waybar/dividers.jsonc"
+        "~/.config/waybar/modules.jsonc"
     ],
     "modules-left": [
         "custom/caps",
         "hyprland/submap",
         "hyprland/workspaces",
-        "custom/right",
         "hyprland/window"
     ],
     "modules-center": [],
     "modules-right": [
-        "custom/left#begin",
         "tray",
-        "custom/left-inverse#tray",
+        "pulseaudio#icon",
         "pulseaudio",
-        "custom/left-inverse#pulseaudio",
-        "mpris",
-        "custom/left-inverse#mpris",
+        "mpris#set-end",
+        "cpu#icon",
         "cpu",
-        "custom/left-inverse#cpu",
-        "memory",
-        "custom/gpu",
-        "custom/left-inverse#perf",
+        "memory#set-end",
+        "custom/gpu#icon",
+        "custom/gpu#set-end",
         "clock"
-    ],
-    //////////////////////
-    /// MODULE CONFIGS ///
-    //////////////////////
-    "cpu": {
-        "format": "󰻠{usage}󱉸"
-    },
-    "memory": {
-        "format": "󰍛{percentage}󱉸",
-        "tooltip-format": "{used:0.1f}󰿟{total:0.1f}GiB",
-        "on-click": "alacritty -e btop -p 2"
-    },
-    "custom/gpu": {
-        "exec": "~/.config/waybar/scripts/custom-gpu.sh",
-        "return-type": "json",
-        "format": "{}",
-        "interval": 5,
-        "tooltip": true
-    },
-    "custom/caps": {
-        "exec": "~/.config/waybar/scripts/capslock.sh",
-        "tooltip": false,
-        "interval": 1
-    },
-    "tray":{
-        "icon-size": 18,
-        "spacing": 2
-    },
-    "hyprland/workspaces": {
-        "all-outputs": true,
-        "format": "{icon}",
-        "format-icons": {
-           "tray": "󱊖",
-           "audio": "󰤽" 
-        }
-    },
-    "mpris": {
-        "interval": 1,
-        "format": "{player_icon} {status_icon}",
-        "player-icons": {
-            "default": "󰧔",
-            "vlc": "󰕼",
-            "firefox": "󰈹"
-        },
-        "status-icons": {
-            "playing": "󰐊",
-            "paused": "󰏤",
-            "stopped": "󰓛"
-        },
-        "tooltip-format": "{player} — {dynamic}"
-    },
-    "pulseaudio": {
-        "format": "{icon}{volume}󱉸",
-        "format-muted": "󰝟",
-        "format-icons": {
-            "default": ["󰖀", "󰕾"]
-        },
-        "on-click": "wpctl set-mute @DEFAULT_SINK@ toggle"
-    },
-    "clock": {
-        "format": "{:%H:%M}",
-        "tooltip-format": "{:%Y-%m-%d %H:%M:%S}",
-        "on-click": "date '+%Y-%m-%d' | wl-copy",
-        "on-click-right": "date '+%Y-%m-%d %H:%M:%S' | wl-copy",
-        "interval": 1
-    }
+    ]
 }

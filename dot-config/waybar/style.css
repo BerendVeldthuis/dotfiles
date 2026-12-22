@@ -1,158 +1,157 @@
-/*-----------*/
-/*- COLOURS -*/
-/*-----------*/
-@define-color background #282828;
-@define-color foreground #ebdbb2;
+/**********************/
+/*** GRUVBOX COLORS ***/
+/**********************/
+@define-color   dark0_hard      #1d2021;
+@define-color   dark0           #282828;
+@define-color   dark0_soft      #32302f;
+@define-color   dark1           #3c3836;
+@define-color   dark2           #504945;
+@define-color   dark3           #665c54;
+@define-color   dark4           #7c6f64;
+@define-color   dark4_256       #7c6f64;
 
-@define-color submap-move #d79921;
-@define-color submap-resize #b16286;
-@define-color caps #d65d0e;
+@define-color   gray_245        #928374;
+@define-color   gray_244        #928374;
 
-@define-color workspace-active #98971a;
-@define-color workspace-empty #928374;
-@define-color workspace-urgent #cc241d;
+@define-color   light0_hard     #f9f5d7;
+@define-color   light0          #fbf1c7;
+@define-color   light0_soft     #f2e5bc;
+@define-color   light1          #ebdbb2;
+@define-color   light2          #d5c4a1;
+@define-color   light3          #bdae93;
+@define-color   light4          #a89984;
+@define-color   light4_256      #a89984;
 
-@define-color tray @background;
-@define-color pulseaudio #458588;
-@define-color mpris #689d6a;
-@define-color cpu #b16286;
-@define-color perf #d3869b;
-@define-color clock #a89984;
+@define-color   bright_red      #fb4934;
+@define-color   bright_green    #b8bb26;
+@define-color   bright_yellow   #fabd2f;
+@define-color   bright_blue     #83a598;
+@define-color   bright_purple   #d3869b;
+@define-color   bright_aqua     #8ec07c;
+@define-color   bright_orange   #fe8019;
 
+@define-color   neutral_red     #cc241d;
+@define-color   neutral_green   #98971a;
+@define-color   neutral_yellow  #d79921;
+@define-color   neutral_blue    #458588;
+@define-color   neutral_purple  #b16286;
+@define-color   neutral_aqua    #689d6a;
+@define-color   neutral_orange  #d65d0e;
 
-/*-----------------*/
-/*- WAYBAR COMMON -*/
-/*-----------------*/
+@define-color   faded_red       #9d0006;
+@define-color   faded_green     #79740e;
+@define-color   faded_yellow    #b57614;
+@define-color   faded_blue      #076678;
+@define-color   faded_purple    #8f3f71;
+@define-color   faded_aqua      #427b58;
+@define-color   faded_orange    #af3a03;
+
+/*******************/
+/* color shortcuts */
+/*******************/
+@define-color   background      @dark0;
+@define-color   foreground      @light1;
+
+/**********/
+/* COMMON */
+/**********/
 * {
-  font-family: "AdwaitaMonoNerdFontPropo", monospace;
-  font-size: 14px;
-  min-height: 0;
+    font-family: "AdwaitaMonoNerdFontPropo", monospace;
+    font-size: 14px;
 }
 
 window#waybar {
-  background: none;
+    background: none;
 }
 
 .module {
-  margin: 0px;
-  padding: 0 4px;
-  background: @background;
-  color: @foreground;
+    margin: 0px;
+    padding: 0 4px;
+    background: @background;
+    color: @foreground;
 }
 
 .modules-left > widget:first-child > #workspaces {
-  margin-left: 0;
+    margin-left: 0;
 }
 
 .modules-right > widget:last-child > #workspaces {
-  margin-right: 0;
-}
-button {
-  color: inherit;
-  border: none;
-  border-radius: 0;
-}
-
-button:hover {
-  background: inherit;
-  /*color: @color-blue; */
-  box-shadow: none;
+    margin-right: 0;
 }
 
 tooltip {
-  background: alpha(@background, 1.0);
-  border: 2px solid #928374;
+    color: @foreground;
+    background: @background;
+    border: 2px solid @gray_245;
 }
 
+button {
+    color: inherit;
+    border: none;
+    border-radius: 0;
+}
 
-/*-----------*/
-/*- MODULES -*/
-/*-----------*/
+button:hover {
+    background: inherit;
+    color: @faded_blue;
+    box-shadow: none;
+}
+
+/***********/
+/* MODULES */
+/***********/
+.icon {
+    font-size: 16px;
+    min-width: 20px; /* Keep the aspect ratio square */
+    min-height: 20px;
+    margin-left: 4px;
+}
+
+.set-end {
+    margin-right: 4px;
+}
+
+/*** Left side ***/
 #custom-caps {
-    background: @caps;
+    margin-right: 8px;
+    font-size: 16px;
+    min-width: 20px; /* Keep the aspect ratio square */
+    min-height: 20px;
+    background: @bright_orange;
 }
-#submap.move {
-    background: @submap-move;
+
+#submap {margin-right: 8px;}
+#submap.move {background: @bright_yellow;}
+#submap.resize {background: @bright_purple;}
+
+#workspaces button {
+    color: @foreground;
+    min-width: 20px;
+    min-height: 20px;
 }
-#submap.resize {
-    background: @submap-resize;
-}
-#workspaces button.active {
-    color: @workspace-active;
-    font-weight: bold;
-}
-#workspaces button.empty {
-    color: @workspace-empty;
-}
-#workspaces button.urgent {
-    background: @workspace-urgent;
-    font-weight: bold;
-}
+#workspaces button.active {color: @neutral_green;}
+#workspaces button.empty {color: @gray_244;}
 
 #window {
     background: none;
     text-shadow: 1px 1px @background;
 }
 
-/* center */
-#custom-left.begin {
-    color: @tray;
-}
-#tray {background: @tray;}
-#custom-left-inverse.tray {
-    color: @tray;
-    background: @pulseaudio;
+/*** Right side ***/
+#tray {
+    margin: 0px 4px;
+    background: @gray_244;
 }
 
-#pulseaudio {
-    background: @pulseaudio
-}
-#custom-left-inverse.pulseaudio {
-    color: @pulseaudio;
-    background: @mpris;
-}
+#pulseaudio.icon {background: @neutral_blue;}
 
-#mpris {
-    background: @mpris;
-}
-#custom-left-inverse.mpris {
-    color: @mpris;
-    background: @cpu;
-}
+#cpu.icon {background: @neutral_purple;}
 
-#cpu {
-    background: @cpu;
-}
-#custom-left-inverse.cpu{
-    color: @cpu;
-    background: @perf;
-}
-#memory{
-    background: @perf;
-}
-#custom-gpu{
-    background: @perf;
-}
-#custom-left-inverse.perf{
-    color: @perf;
-    background: @clock;
-}
+#custom-gpu.icon {background: @faded_purple;}
 
 #clock {
-    background: @clock;
+    margin-left: 4px;
+    background: @gray_245;
 }
 
-/*------------*/
-/*- DIVIDERS -*/
-/*------------*/
-#custom-left,
-#custom-right,
-#custom-left-inverse,
-#custom-right-inverse {
-	font-size: 20px;
-    background: none;
-    margin: 0px;
-    padding: 0px;
-    color: @background;
-}
 
