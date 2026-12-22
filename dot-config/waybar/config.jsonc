@@ -17,14 +17,18 @@
     "modules-center": [],
     "modules-right": [
         "tray",
+
         "pulseaudio#icon",
-        "pulseaudio",
+        "pulseaudio#set-middle",
         "mpris#set-end",
+
         "cpu#icon",
-        "cpu",
+        "cpu#set-middle",
         "memory#set-end",
+
         "custom/gpu#icon",
         "custom/gpu#set-end",
+
         "clock"
     ]
 }

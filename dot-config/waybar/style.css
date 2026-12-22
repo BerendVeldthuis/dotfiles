@@ -65,7 +65,7 @@ window#waybar {
 }
 
 .module {
-    margin: 0px;
+    margin: 2px 0px;
     padding: 0 4px;
     background: @background;
     color: @foreground;
@@ -107,20 +107,33 @@ button:hover {
     margin-left: 4px;
 }
 
+.set-middle {
+   border-top-style: solid; 
+   border-bottom-style: solid;
+   border-width: 2px;
+   border-color: @foreground;
+   margin: 2px 0px;
+}
+
 .set-end {
-    margin-right: 4px;
+    border-top-style: solid; 
+    border-bottom-style: solid;
+    border-right-style: solid;
+    border-width: 2px;
+    border-color: @foreground;
+    margin-right: 0px;
 }
 
 /*** Left side ***/
 #custom-caps {
-    margin-right: 8px;
+    margin-right: 2px;
     font-size: 16px;
     min-width: 20px; /* Keep the aspect ratio square */
     min-height: 20px;
     background: @bright_orange;
 }
 
-#submap {margin-right: 8px;}
+#submap {margin-right: 2px;}
 #submap.move {background: @bright_yellow;}
 #submap.resize {background: @bright_purple;}
 
@@ -138,20 +151,21 @@ button:hover {
 }
 
 /*** Right side ***/
-#tray {
-    margin: 0px 4px;
-    background: @gray_244;
-}
+#tray {background: @gray_244;}
 
 #pulseaudio.icon {background: @neutral_blue;}
+#pulseaudio.set-middle {border-color: @neutral_blue;}
+#mpris.set-end {border-color: @neutral_blue;}
 
 #cpu.icon {background: @neutral_purple;}
+#cpu.set-middle {border-color: @neutral_purple;}
+#memory.set-end {border-color: @neutral_purple;}
 
 #custom-gpu.icon {background: @faded_purple;}
+#custom-gpu.set-end {border-color: @faded_purple;}
 
 #clock {
     margin-left: 4px;
     background: @gray_245;
 }
-
 
