@@ -65,7 +65,7 @@ window#waybar {
 }
 
 .module {
-    margin: 0px;
+    margin: 2px 0px;
     padding: 0 4px;
     background: @background;
     color: @foreground;
@@ -83,6 +83,7 @@ tooltip {
     color: @foreground;
     background: @background;
     border: 2px solid @gray_245;
+    border-radius: 0px;
 }
 
 button {
@@ -107,20 +108,33 @@ button:hover {
     margin-left: 4px;
 }
 
+.set-middle {
+   border-top-style: solid; 
+   border-bottom-style: solid;
+   border-width: 2px;
+   border-color: @foreground;
+   margin: 2px 0px;
+}
+
 .set-end {
-    margin-right: 4px;
+    border-top-style: solid; 
+    border-bottom-style: solid;
+    border-right-style: solid;
+    border-width: 2px;
+    border-color: @foreground;
+    margin-right: 0px;
 }
 
 /*** Left side ***/
 #custom-caps {
-    margin-right: 4px;
+    margin-right: 2px;
     font-size: 16px;
     min-width: 20px; /* Keep the aspect ratio square */
     min-height: 20px;
     background: @bright_orange;
 }
 
-#submap {margin-right: 4px;}
+#submap {margin-right: 2px;}
 #submap.move {background: @bright_yellow;}
 #submap.resize {background: @bright_purple;}
 
@@ -138,39 +152,36 @@ button:hover {
 }
 
 /*** Right side ***/
-#tray {
-    background: @gray_244;
-}
+#tray {background: @gray_244;}
 
 #pulseaudio.icon {background: @neutral_blue;}
+#pulseaudio.set-middle {border-color: @neutral_blue;}
+#mpris.set-end {border-color: @neutral_blue;}
 
-#bluetooth.icon {
-    background: @neutral_aqua;
-    margin-right: 0px;
-}
+#bluetooth.icon {background: @neutral_aqua;}
 #network.icon {
     background: @faded_aqua;
     margin-left: 0px;
 }
 
 #load.icon {background: @neutral_purple;}
-#custom-gpu.icon {background: @faded_purple;}
+#load.set-middle {border-color: @neutral_purple;}
+#memory.set-end {border-color: @neutral_purple;}
 
-#battery.icon {background: @neutral_green;}
-#battery.warning {background: @bright_red;}
-/*#battery.icon.warning {
-    background: @neutral_green;
-    color: @bright_orange;
-}*/
+#battery.icon{background: @neutral_green;}
+#battery.set-middle.warning{background: @bright_red;}
+#battery.icon.warning{color: @bright_red;}
+#battery.set-middle{border-color: @neutral_green;}
 #power-profiles-daemon.icon {
     background: @faded_green;
     margin-left: 0px;
 }
 
-#backlight.icon {background: @neutral_yellow;}
+#backlight.icon{background: @neutral_yellow;}
+#backlight.set-end{border-color: @neutral_yellow;}
 
 #clock {
-    background: @gray_245;
     margin-left: 4px;
+    background: @gray_245;
 }
 

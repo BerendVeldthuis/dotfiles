@@ -19,50 +19,22 @@
     "modules-right": [
         "tray",
         "pulseaudio#icon",
-        "pulseaudio",
-        "mpris",
+        "pulseaudio#set-middle",
+        "mpris#set-end",
+
         "bluetooth#icon",
         "network#icon",
         "load#icon",
-        "load",
-        "memory",
+        "load#set-middle",
+        "memory#set-end",
+
         "battery#icon",
-        "battery",
+        "battery#set-middle",
         "power-profiles-daemon#icon",
+
         "backlight#icon",
-        "backlight",
+        "backlight#set-end",
+
         "clock"
-    ],
-    ///////////////////
-    // Group configs //
-    ///////////////////
-    "group/audio": {
-        "orientation": "inherit",
-        "modules": [
-            "pulseaudio",
-            "mpris"
-        ]
-    },
-    "group/wireless": {
-        "orientation": "inherit",
-        "modules": [
-            "bluetooth",
-            "network"
-        ]
-    },
-    "group/perf#icon": {
-        "orientation": "inherit",
-        "drawer": {},
-        "modules": [
-            "load",
-            "memory"
-        ]
-    },
-    "group/power": {
-        "orientation": "inherit",
-        "modules": [
-            "battery",
-            "power-profiles-daemon"
-        ]
-    }
+    ]
 }
