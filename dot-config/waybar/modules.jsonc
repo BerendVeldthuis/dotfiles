@@ -38,8 +38,8 @@
     "mpris#set-end": {
         "interval": 1,
         "format": "{player_icon} {status_icon}",
-        "tooltip-format": "{player}  {dynamic}",
-        "dynamic-separator": "  ",
+        "tooltip-format": "{player}{dynamic}",
+        "dynamic-separator": "",
         "enable-tooltip-len-limits": true,
         "ellipsis": "󰇘",
         "max-length": 45,
@@ -76,17 +76,17 @@
         "format-icons": ["󰤯","󰤟","󰤢","󰤥","󰤨"],
         "on-click": "nm-connection-editor",
         "tooltip-format": "{ifname} via {gwaddr}",
-        "tooltip-format-ethernet": "{ipaddr}  {bandwidthTotalBytes}",
-        "tooltip-format-wifi": "{essid} — {signalStrength}󰏰  {ipaddr}  {bandwidthTotalBytes}",
+        "tooltip-format-ethernet": "{ipaddr}{bandwidthTotalBytes}",
+        "tooltip-format-wifi": "{essid}—{signalStrength}󰏰{ipaddr}{bandwidthTotalBytes}",
         "tooltip-format-disabled": "Air plane mode"
     },
     "load#icon": {
         "format": "󰻠",
-        "tooltip-format": "{load1}  {load5}  {load15}"
+        "tooltip-format": "{load1}{load5}{load15}"
     },
     "load#set-middle": {
         "format": "{load1}",
-        "tooltip-format": "{load1}  {load5}  {load15}"
+        "tooltip-format": "{load1}{load5}{load15}"
     },
     "memory#set-end": {
         "format": "{percentage}󰏰",
