@@ -1,5 +1,17 @@
 // Contains all module configurations
 {
+    "custom/budslink": {
+        "interval": 10,
+        "exec": "zsh ~/.config/waybar/scripts/custom-budslink.sh",
+        "return-type": "json",
+        "menu": "on-click",
+        "menu-file": "~/.config/waybar/scripts/budslink-menu.xml",
+        "menu-actions": {
+            "off": "zsh ~/.config/waybar/scripts/custom-budslink.sh off",
+            "ambient": "zsh ~/.config/waybar/scripts/custom-budslink.sh ambient",
+            "anc": "zsh ~/.config/waybar/scripts/custom-budslink.sh anc"
+        }
+    },
     "custom/caps": {
         "exec": "~/.config/waybar/scripts/capslock.sh",
         "tooltip": false,
