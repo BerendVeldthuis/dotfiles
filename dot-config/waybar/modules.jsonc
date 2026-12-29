@@ -94,15 +94,23 @@
     },
     "load#icon": {
         "format": "󰻠",
-        "tooltip-format": "{load1}{load5}{load15}"
+        "tooltip-format": "load:  {load1}{load5}{load15}"
+    },
+    "cpu#icon": {
+        "format": "󰻠",
+        "tooltip-format": " load: {load1}{load5}{load15}\nCore0: {usage0}󰏰\nCore1: {usage1}󰏰\nCore2: {usage2}󰏰\nCore3: {usage3}󰏰\nCore4: {usage4}󰏰\nCore5: {usage5}󰏰\nCore6: {usage6}󰏰\nCore7: {usage7}󰏰 "
     },
     "load#set-middle": {
         "format": "{load1}",
-        "tooltip-format": "{load1}{load5}{load15}"
+        "tooltip-format": "load: {load1}{load5}{load15}"
+    },
+    "cpu#set-middle": {
+        "format": "{load1}",
+        "tooltip-format": " load: {load1}{load5}{load15}\nCore0: {usage0}󰏰\nCore1: {usage1}󰏰\nCore2: {usage2}󰏰\nCore3: {usage3}󰏰\nCore4: {usage4}󰏰\nCore5: {usage5}󰏰\nCore6: {usage6}󰏰\nCore7: {usage7}󰏰 "
     },
     "memory#set-end": {
-        "format": "{percentage}󰏰",
-        "tooltip-format": "{used:0.1f}GB󰿟{total:0.0f}GB",
+        "format": "󰍛{percentage}󰏰",
+        "tooltip-format": " RAM: {used:0.1f}GB󰿟{total:0.0f}GB\nSWAP: {swapUsed:0.1f}GB󰿟{swapAvail:0.0f}GB",
         "unit": "GB"
     },
     "battery#icon": {
@@ -148,7 +156,14 @@
         "format": "{percent}󰏰",
         "tooltip": false
     },
-    "clock": {
+    "clock#date": {
+        "format": "{:%Y-%m-%d}",
+        "tooltip-format": "{:%Y-%m-%d %H:%M:%S}",
+        "on-click": "date '+%Y-%m-%d' | tr -d '\n' | wl-copy",
+        "on-click-right": "date '+%Y-%m-%d %H:%M:%S' | tr -d '\n' | wl-copy",
+        "interval": 1
+    },
+    "clock#time": {
         "format": "{:%H:%M:%S}",
         "tooltip-format": "{:%Y-%m-%d %H:%M:%S}",
         "on-click": "date '+%Y-%m-%d' | tr -d '\n' | wl-copy",

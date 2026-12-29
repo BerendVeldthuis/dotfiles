@@ -166,6 +166,8 @@ button:hover {
 
 #load.icon {background: @neutral_purple;}
 #load.set-middle {border-color: @neutral_purple;}
+#cpu.icon {background: @neutral_purple;}
+#cpu.set-middle {border-color: @neutral_purple;}
 #memory.set-end {border-color: @neutral_purple;}
 
 #battery.icon{background: @neutral_green;}
