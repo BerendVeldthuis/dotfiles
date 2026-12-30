@@ -1,21 +1,15 @@
--- This is an example Hyprland Lua config file.
--- Refer to the wiki for more information.
--- https://wiki.hypr.land/Configuring/Start/
-
--- Please note not all available settings / options are set here.
--- For a full list, see the wiki
-
--- You can (and should!!) split this configuration into multiple files
--- Create your files separately and then require them like this:
--- require("myColors")
-
+local hl = hl
 
 ----------------
 ---- EVENTS ----
 ----------------
--- When a monitor is added and it is an ultrawide turn off
--- scrolling.fullscreen_on_one_column turn it on when we only have one monitor.
--- If a monitor is connected check if it is 
+
+-- The goal of the following event handlers is to deal with ultrawide monitors,
+-- an ultrawide monitor has a numeric aspect ratio >2. When one is connected we
+-- set srolling.fulscreen_on_one_column to false and scrolling.column_width to
+-- 0.667. This is done by checking any connected and disconnected monitors.
+
+-- Is the new monitor an ultrawide? Yes apply ultrawide rules, otherwise not.
 hl.on("monitor.added", function(m)
     if m.width/m.height > 2 then
         hl.config({["scrolling.fullscreen_on_one_column"] = false})
@@ -25,21 +19,40 @@ hl.on("monitor.added", function(m)
         hl.config({["scrolling.column_width"] = 0.5})
     end
 end)
+
+-- If we only have one monitor connected, do or don't apply ultrawide rules.
 hl.on("monitor.removed", function(m)
-    -- I don't want the columns to full-screen when using multiple screens.
-    if #hl.get_monitors() == 1 then
-        m = hl.get_monitors()[1]
-        if m.width/m.height > 2 then
-            hl.config({["scrolling.fullscreen_on_one_column"] = false})
-            hl.config({["scrolling.column_width"] = 0.667})
-        else
-            hl.config({["scrolling.fullscreen_on_one_column"] = true})
-            hl.config({["scrolling.column_width"] = 0.5})
-        end
+    -- Check if all monitors are ultrawide
+    local ultrawide = false
+    for _, mon in ipairs(hl.get_monitors()) do
+        if mon.width/mon.height > 2 then ultrawide = true end
+    end
+
+    if ultrawide then
+        hl.config({["scrolling.fullscreen_on_one_column"] = false})
+        hl.config({["scrolling.column_width"] = 0.667})
+    else
+        hl.config({["scrolling.fullscreen_on_one_column"] = true})
+        hl.config({["scrolling.column_width"] = 0.5})
     end
 end)
 
-
+-- This set of event handlers have the goal to reset the submap after 2seconds
+-- passed.
+--hl.on("keybinds.submap", function(s)
+--    if s ~= "" then
+--        resetTimer = hl.timer(function()
+--            hl.dispatch(hl.dsp.submap("reset"))
+--            hl.notification.create({
+--                text = "Submap reset",
+--                timeout = 2000,
+--                icon = "info",
+--                font_size = 20
+--            })
+--        end, { timeout = 2000, type = "oneshot"})
+--    end
+--end)
+---- I don't know if this is the best idea
 
 ------------------
 ---- MONITORS ----
@@ -74,9 +87,9 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("wl-paste --type text --watch cliphist store")
   hl.exec_cmd("wl-paste --type image --watch cliphist store")
   hl.exec_cmd("XDG_MENU_PREFIX=arch- kbuildsycoca6")
-  --hl.exec_cmd("mount /media/qbyte/smb/")
-  hl.exec_cmd("com.github.wwmm.easyeffects", { workspace = "8 silent"})
+  hl.exec_cmd("com.github.wwmm.easyeffects", { workspace = "8 silent" })
   hl.exec_cmd("keepassxc", { workspace = "7 silent" })
+  hl.exec_cmd("warp-taskbar")
   hl.exec_cmd("zen-browser", { workspace = "1" })
 end)
 
@@ -91,7 +104,6 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 -----------------------
 ---- LOOK AND FEEL ----
 -----------------------
-
 local css_gaps = function(top, left, right, bottom) -- Simple utility function
     return {top = top, left = left, right = right, bottom = bottom}
 end
@@ -100,7 +112,7 @@ end
 hl.config({
   general = {
     gaps_in  = 2,
-    gaps_out = css_gaps(3, 7, 7, 3),
+    gaps_out = css_gaps(2, 8, 8, 2),
 
     border_size = 2,
     col = {
@@ -212,7 +224,8 @@ hl.config({
 })
 
 -- See https://wiki.hypr.land/Configuring/Layouts/Scrolling-Layout/ for more
--- I don't want the columns to full-screen when using multiple screens.
+-- Check ultrawide rules at startup, assume when multiple monitors are connected
+-- one is an ultrawide.
 if #hl.get_monitors() == 1 then
     hl.config({["scrolling.fullscreen_on_one_column"] = true})
     hl.config({["scrolling.column_width"] = 0.5})
@@ -222,7 +235,6 @@ else
 end
 hl.config({
   scrolling = {
-    --column_width = 0.667,
     focus_fit_method = 1,
   },
 })
@@ -235,7 +247,6 @@ hl.config({
     force_default_wallpaper = 0,   -- Set to 0 or 1 to disable the anime mascot wallpapers
     disable_hyprland_logo   = true, -- If true disables the random hyprland logo / anime girl background. :(
     disable_splash_rendering = true,
-
   },
 })
 
@@ -270,7 +281,17 @@ hl.config({
 hl.device({
     name = "elan07ff:00-04f3:3244-touchpad",
     accel_profile = "adaptive",
+    tags = "builtin"
 })
+
+-- Add the tag "builtin" to all hid's built into my laptop
+hl.device({ name = "video-bus", tags = "builtin" }) -- brightness buttons
+hl.device({ name = "intel-hid-events", tags = "builtin" })
+hl.device({ name = "intel-hid-5-button-array", tags = "builtin" })
+hl.device({ name = "power-button", tags = "builtin" })
+hl.device({ name = "sleep-button", tags = "builtin" })
+hl.device({ name = "at-translated-set-2-keyboard", tags = "builtin" })
+hl.device({ name = "hp-wmi-hotkeys", tags = "builtin" })
 
 ---------------------
 ---- KEYBINDINGS ----
