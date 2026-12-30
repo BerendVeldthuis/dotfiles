@@ -158,6 +158,7 @@
     },
     "clock#date": {
         "format": "{:%Y-%m-%d}",
+        "tooltip": false,
         "tooltip-format": "{:%Y-%m-%d %H:%M:%S}",
         "on-click": "date '+%Y-%m-%d' | tr -d '\n' | wl-copy",
         "on-click-right": "date '+%Y-%m-%d %H:%M:%S' | tr -d '\n' | wl-copy",
@@ -165,6 +166,7 @@
     },
     "clock#time": {
         "format": "{:%H:%M:%S}",
+        "tooltip": false,
         "tooltip-format": "{:%Y-%m-%d %H:%M:%S}",
         "on-click": "date '+%Y-%m-%d' | tr -d '\n' | wl-copy",
         "on-click-right": "date '+%Y-%m-%d %H:%M:%S' | tr -d '\n' | wl-copy",
