@@ -260,7 +260,7 @@ hl.config({
     kb_layout  = "us",
     kb_variant = "",
     kb_model   = "",
-    kb_options = "",
+    kb_options = "lv3:ralt_switch,eurosign:5", -- Ensure I can type € symbol.
     kb_rules   = "",
     numlock_by_default = true,
 
