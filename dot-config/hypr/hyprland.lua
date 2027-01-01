@@ -82,7 +82,7 @@ hl.monitor({
 hl.on("hyprland.start", function ()
   hl.exec_cmd("systemctl --user start hyprpolkitagent")
   hl.exec_cmd("hyprlock -q -g 0")
-  hl.exec_cmd("waybar & hyprpaper & hypridle & mako & nm-applet")
+  hl.exec_cmd("waybar & hyprpaper & mako & nm-applet")
   hl.exec_cmd("solaar -w hide")
   hl.exec_cmd("wl-paste --type text --watch cliphist store")
   hl.exec_cmd("wl-paste --type image --watch cliphist store")
